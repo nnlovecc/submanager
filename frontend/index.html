@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>订阅管理器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="authOverlay" class="overlay hidden">
+  <div class="auth-card">
+    <div class="auth-logo">订阅管理器</div>
+    <div id="authHint" class="auth-hint"></div>
+    <input id="authPassword" type="password" placeholder="管理员密码" autocomplete="current-password">
+    <button id="authSubmit" class="btn primary block">登录</button>
+    <div id="authError" class="auth-error"></div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">订</span><span id="brandTitle">订阅管理器</span></div>
+    <nav id="nav">
+      <a class="nav-item active" data-view="dashboard">仪表盘</a>
+      <a class="nav-item" data-view="nodes">节点管理</a>
+      <a class="nav-item" data-view="subs">订阅管理</a>
+      <a class="nav-item" data-view="panels">面板对接</a>
+      <a class="nav-item" data-view="logs">拉取日志</a>
+      <a class="nav-item" data-view="settings">设置</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button id="logoutBtn" class="btn ghost small">退出登录</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="viewTitle">仪表盘</h1>
+      <div class="topbar-actions" id="topbarActions"></div>
+    </header>
+    <section id="view-dashboard" class="view"></section>
+    <section id="view-nodes" class="view hidden"></section>
+    <section id="view-subs" class="view hidden"></section>
+    <section id="view-panels" class="view hidden"></section>
+    <section id="view-logs" class="view hidden"></section>
+    <section id="view-settings" class="view hidden"></section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><span id="modalTitle"></span><button id="modalClose" class="icon-btn">✕</button></div>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalFoot" class="modal-foot"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

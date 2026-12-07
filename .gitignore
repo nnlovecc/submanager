@@ -1,0 +1,17 @@
+# 编译产物
+submanager
+submanager-amd64
+submanager-arm64
+dist/
+
+# 本地数据与真实配置（绝不要提交）
+*.db
+*.db-shm
+*.db-wal
+config.json
+*.log
+.env
+
+# 部署包
+*.zip
+*.tar.gz
